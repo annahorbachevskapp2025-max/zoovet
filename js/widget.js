@@ -196,4 +196,11 @@
   form.addEventListener('change', recalc);
 
   recalc();   // перший розрахунок одразу після завантаження
+
+  /* Браузер відновлює введені значення після перезавантаження сторінки,
+     але подій input і change при цьому не надсилає. Без цих двох рядків
+     підсумок лишався б застарілим: load спрацьовує після відновлення,
+     pageshow — ще й при поверненні кнопкою «Назад». */
+  window.addEventListener('load', recalc);
+  window.addEventListener('pageshow', recalc);
 })();
