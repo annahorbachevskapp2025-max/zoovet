@@ -1,0 +1,37 @@
+name: Deploy to Vercel
+
+# Пайплайн запускається після кожного push у гілку main
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # дозволяє запустити вручну з вкладки Actions
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Забрати код із репозиторію
+        uses: actions/checkout@v4
+
+      - name: Поставити Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Встановити Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Завантажити налаштування проєкту
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Зібрати проєкт
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Опублікувати на Vercel
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
