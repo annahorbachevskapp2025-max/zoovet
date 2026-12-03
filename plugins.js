@@ -6,7 +6,7 @@
 document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- 1. Swiper — слайдер відгуків ---------- */
-  new Swiper('.reviews-swiper', {
+  const reviewsSwiper = new Swiper('.reviews-swiper', {
     loop: true,
     spaceBetween: 24,
     grabCursor: true,
@@ -34,6 +34,16 @@ document.addEventListener('DOMContentLoaded', function () {
       768:  { slidesPerView: 2 },
       1024: { slidesPerView: 3 }
     }
+  });
+
+  /* Вкладка «Галерея» спочатку прихована, а Swiper рахує ширину слайдів
+     лише для видимих елементів. Після показу вкладки оновлюємо розміри. */
+  document.addEventListener('zoovet:reviewsloaded', function () {
+    reviewsSwiper.update();
+  });
+
+  document.addEventListener('zoovet:tabchange', function (e) {
+    if (e.detail && e.detail.tab === 'gallery') reviewsSwiper.update();
   });
 
   /* ---------- 2. Fancybox — галерея клініки ---------- */
