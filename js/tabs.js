@@ -31,7 +31,9 @@
     if (!sectionToTab[tabId] && !document.getElementById('panel-' + tabId)) return false;
 
     panels.forEach(function (panel) {
-      panel.hidden = panel.id !== 'panel-' + tabId;
+      var off = panel.id !== 'panel-' + tabId;
+      panel.hidden = off;
+      panel.classList.toggle('hidden', off);
     });
 
     buttons.forEach(function (btn) {
