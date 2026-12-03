@@ -7,7 +7,7 @@
 
 ## Демо
 
-- Живий сайт: https://zoovet-hdju.vercel.app
+- Живий сайт: https://zoovet-ten.vercel.app
 - Репозиторій: https://github.com/annahorbachevskapp2025-max/zoovet
 
 ## Про проєкт

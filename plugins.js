@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const qrBox = document.getElementById('qrcode');
   if (qrBox && typeof QRCode !== 'undefined') {
     new QRCode(qrBox, {
-      text: 'https://zoovet-hdju.vercel.app',
+      text: 'https://zoovet-ten.vercel.app',
       width: 180,
       height: 180,
       colorDark: '#0F172A',

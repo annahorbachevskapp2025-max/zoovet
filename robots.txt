@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zoovet-hdju.vercel.app/sitemap.xml
+Sitemap: https://zoovet-ten.vercel.app/sitemap.xml
