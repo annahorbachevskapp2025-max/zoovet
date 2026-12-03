@@ -6,44 +6,51 @@
 document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- 1. Swiper — слайдер відгуків ---------- */
-  const reviewsSwiper = new Swiper('.reviews-swiper', {
-    loop: true,
-    spaceBetween: 24,
-    grabCursor: true,
-    slidesPerView: 1,
+  let reviewsSwiper = null;
 
-    autoplay: {
-      delay: 3500,                 // пауза між слайдами, мс
-      disableOnInteraction: false, // автоплей не вимикається після дотику
-      pauseOnMouseEnter: true      // зупинка при наведенні миші
-    },
+  function initReviewsSwiper() {
+    if (reviewsSwiper) { reviewsSwiper.update(); return; }
 
-    pagination: {
-      el: '.swiper-pagination',
-      clickable: true
-    },
+    reviewsSwiper = new Swiper('.reviews-swiper', {
+      loop: true,
+      spaceBetween: 24,
+      grabCursor: true,
+      slidesPerView: 1,
 
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev'
-    },
+      autoplay: {
+        delay: 3500,                 // пауза між слайдами, мс
+        disableOnInteraction: false, // автоплей не вимикається після дотику
+        pauseOnMouseEnter: true      // зупинка при наведенні миші
+      },
 
-    // адаптивність: ширина екрана -> кількість видимих слайдів
-    breakpoints: {
-      320:  { slidesPerView: 1 },
-      768:  { slidesPerView: 2 },
-      1024: { slidesPerView: 3 }
-    }
-  });
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true
+      },
+
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev'
+      },
+
+      // адаптивність: ширина екрана -> кількість видимих слайдів
+      breakpoints: {
+        320:  { slidesPerView: 1 },
+        768:  { slidesPerView: 2 },
+        1024: { slidesPerView: 3 }
+      }
+    });
+  }
+
+  /* Слайди приходять із data.json уже після завантаження сторінки.
+     Якщо створити Swiper раніше, режим loop не запрацює —
+     бібліотека не побачить жодного слайда. */
+  document.addEventListener('zoovet:reviewsloaded', initReviewsSwiper);
 
   /* Вкладка «Галерея» спочатку прихована, а Swiper рахує ширину слайдів
      лише для видимих елементів. Після показу вкладки оновлюємо розміри. */
-  document.addEventListener('zoovet:reviewsloaded', function () {
-    reviewsSwiper.update();
-  });
-
   document.addEventListener('zoovet:tabchange', function (e) {
-    if (e.detail && e.detail.tab === 'gallery') reviewsSwiper.update();
+    if (e.detail && e.detail.tab === 'gallery' && reviewsSwiper) reviewsSwiper.update();
   });
 
   /* ---------- 2. Fancybox — галерея клініки ---------- */
