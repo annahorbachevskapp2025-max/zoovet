@@ -81,13 +81,14 @@
       <span class="font-heading text-xl font-bold">ZooVet</span>
     </a>
 
-    <nav class="hidden md:block" aria-label="Основна навігація">
-      <ul class="flex items-center gap-6 text-sm font-medium">
-        <li><a href="#services"      class="border-b-2 border-transparent py-2 transition-colors hover:border-orchid hover:text-link focus-visible:outline-none">Послуги</a></li>
-        <li><a href="#calculator"   class="border-b-2 border-transparent py-2 transition-colors hover:border-orchid hover:text-link focus-visible:outline-none">Калькулятор</a></li>
-        <li><a href="#how-it-works" class="border-b-2 border-transparent py-2 transition-colors hover:border-orchid hover:text-link focus-visible:outline-none">Як це працює</a></li>
-        <li><a href="#reviews"      class="border-b-2 border-transparent py-2 transition-colors hover:border-orchid hover:text-link focus-visible:outline-none">Відгуки</a></li>
-        <li><a href="#contacts"     class="border-b-2 border-transparent py-2 transition-colors hover:border-orchid hover:text-link focus-visible:outline-none">Контакти</a></li>
+    <nav class="hidden md:block" aria-label="Розділи сайту">
+      <ul class="flex items-center gap-6 text-sm font-medium" role="tablist">
+        <li><a href="#services" role="tab" data-tab="services" aria-controls="panel-services" aria-selected="false" class="tab-btn border-b-2 border-transparent py-2 transition-colors hover:border-orchid hover:text-link focus-visible:outline-none">Послуги</a></li>
+        <li><a href="#calculator" role="tab" data-tab="services" aria-controls="panel-services" aria-selected="false" class="tab-btn border-b-2 border-transparent py-2 transition-colors hover:border-orchid hover:text-link focus-visible:outline-none">Калькулятор</a></li>
+        <li><a href="#how-it-works" role="tab" data-tab="home" aria-controls="panel-home" aria-selected="true" class="tab-btn border-b-2 border-transparent py-2 transition-colors hover:border-orchid hover:text-link focus-visible:outline-none">Як це працює</a></li>
+        <li><a href="#gallery" role="tab" data-tab="gallery" aria-controls="panel-gallery" aria-selected="false" class="tab-btn border-b-2 border-transparent py-2 transition-colors hover:border-orchid hover:text-link focus-visible:outline-none">Галерея</a></li>
+        <li><a href="#reviews" role="tab" data-tab="gallery" aria-controls="panel-gallery" aria-selected="false" class="tab-btn border-b-2 border-transparent py-2 transition-colors hover:border-orchid hover:text-link focus-visible:outline-none">Відгуки</a></li>
+        <li><a href="#contacts" role="tab" data-tab="contacts" aria-controls="panel-contacts" aria-selected="false" class="tab-btn border-b-2 border-transparent py-2 transition-colors hover:border-orchid hover:text-link focus-visible:outline-none">Контакти</a></li>
       </ul>
     </nav>
 
@@ -118,11 +119,12 @@
   <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white md:hidden dark:bg-slate-900 dark:border-slate-700">
     <nav aria-label="Мобільна навігація" class="mx-auto max-w-6xl px-4 py-3 sm:px-6">
       <ul class="flex flex-col">
-        <li><a href="#services"      class="flex min-h-11 items-center rounded-lg px-3 font-medium hover:bg-blush">Послуги</a></li>
-        <li><a href="#calculator"   class="flex min-h-11 items-center rounded-lg px-3 font-medium hover:bg-blush">Калькулятор</a></li>
-        <li><a href="#how-it-works" class="flex min-h-11 items-center rounded-lg px-3 font-medium hover:bg-blush">Як це працює</a></li>
-        <li><a href="#reviews"      class="flex min-h-11 items-center rounded-lg px-3 font-medium hover:bg-blush">Відгуки</a></li>
-        <li><a href="#contacts"     class="flex min-h-11 items-center rounded-lg px-3 font-medium hover:bg-blush">Контакти</a></li>
+        <li><a href="#services" data-tab="services" class="tab-btn flex min-h-11 items-center rounded-lg px-3 font-medium hover:bg-blush">Послуги</a></li>
+        <li><a href="#calculator" data-tab="services" class="tab-btn flex min-h-11 items-center rounded-lg px-3 font-medium hover:bg-blush">Калькулятор</a></li>
+        <li><a href="#how-it-works" data-tab="home" class="tab-btn flex min-h-11 items-center rounded-lg px-3 font-medium hover:bg-blush">Як це працює</a></li>
+        <li><a href="#gallery" data-tab="gallery" class="tab-btn flex min-h-11 items-center rounded-lg px-3 font-medium hover:bg-blush">Галерея</a></li>
+        <li><a href="#reviews" data-tab="gallery" class="tab-btn flex min-h-11 items-center rounded-lg px-3 font-medium hover:bg-blush">Відгуки</a></li>
+        <li><a href="#contacts" data-tab="contacts" class="tab-btn flex min-h-11 items-center rounded-lg px-3 font-medium hover:bg-blush">Контакти</a></li>
       </ul>
       <a href="#calculator" class="mt-3 flex min-h-11 w-full items-center justify-center rounded-lg bg-brand px-6 py-2.5 font-semibold text-slate-900 transition hover:bg-peri active:scale-95 dark:text-slate-100">Розрахувати вартість</a>
     </nav>
@@ -132,22 +134,7 @@
 <main>
 
   <!-- ===== Вкладки сайту ===== -->
-  <nav class="border-b border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-700" aria-label="Розділи сайту">
-    <div class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 sm:px-6" role="tablist">
-      <button type="button" id="tab-home" role="tab" data-tab="home"
-              aria-selected="true" aria-controls="panel-home"
-              class="tab-btn min-h-11 shrink-0 border-b-2 border-transparent px-4 text-sm font-semibold text-slate-600 transition hover:text-link focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link dark:text-slate-300">Головна</button>
-      <button type="button" id="tab-services" role="tab" data-tab="services"
-              aria-selected="false" aria-controls="panel-services"
-              class="tab-btn min-h-11 shrink-0 border-b-2 border-transparent px-4 text-sm font-semibold text-slate-600 transition hover:text-link focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link dark:text-slate-300">Послуги</button>
-      <button type="button" id="tab-gallery" role="tab" data-tab="gallery"
-              aria-selected="false" aria-controls="panel-gallery"
-              class="tab-btn min-h-11 shrink-0 border-b-2 border-transparent px-4 text-sm font-semibold text-slate-600 transition hover:text-link focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link dark:text-slate-300">Галерея</button>
-      <button type="button" id="tab-contacts" role="tab" data-tab="contacts"
-              aria-selected="false" aria-controls="panel-contacts"
-              class="tab-btn min-h-11 shrink-0 border-b-2 border-transparent px-4 text-sm font-semibold text-slate-600 transition hover:text-link focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link dark:text-slate-300">Контакти</button>
-    </div>
-  </nav>
+
 
   <div id="panel-home" class="tab-panel" role="tabpanel"
        aria-labelledby="tab-home" tabindex="-1">

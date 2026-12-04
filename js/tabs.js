@@ -36,8 +36,16 @@
       panel.classList.toggle('hidden', off);
     });
 
+    // Підсвічуємо один пункт меню. Якщо перехід був на конкретну секцію —
+    // саме її пункт, інакше перший пункт цієї вкладки.
+    const inTab = buttons.filter(function (b) { return b.dataset.tab === tabId; });
+    const exact = scrollToId
+      ? inTab.filter(function (b) { return b.getAttribute('href') === '#' + scrollToId; })
+      : [];
+    const chosen = exact.length ? exact : inTab.slice(0, 1);
+
     buttons.forEach(function (btn) {
-      const on = btn.dataset.tab === tabId;
+      const on = chosen.indexOf(btn) !== -1;
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
       btn.classList.toggle('border-transparent', !on);
       if (on) btn.classList.add(...ACTIVE);
@@ -69,14 +77,6 @@
     activate('home');
   }
 
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      const tab = btn.dataset.tab;
-      const first = document.querySelector('#panel-' + tab + ' section[id]');
-      location.hash = first ? first.id : tab;
-    });
-  });
-
   // Усі внутрішні посилання працюють через той самий маршрутизатор
   document.addEventListener('click', function (e) {
     const link = e.target.closest('a[href^="#"]');
@@ -99,11 +99,12 @@
   routeFromHash();
 
   // Стрілки вліво та вправо перемикають вкладки з клавіатури
-  buttons.forEach(function (btn, i) {
+  const tablistBtns = buttons.filter(function (b) { return b.closest('[role="tablist"]'); });
+  tablistBtns.forEach(function (btn, i) {
     btn.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault();
-      const next = buttons[(i + (e.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length];
+      const next = tablistBtns[(i + (e.key === 'ArrowRight' ? 1 : -1) + tablistBtns.length) % tablistBtns.length];
       next.focus();
       next.click();
     });
